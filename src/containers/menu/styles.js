@@ -1,0 +1,71 @@
+import styled from "styled-components";
+import { Link } from "react-router-dom";
+
+import MenuBackground from "../../assets/menu-background.svg";
+import BackgroundTransparent from "../../assets/background-transparent.svg";
+
+export const Container = styled.div`
+    width: 100%;
+    height: max-content;
+    background-size: contain;
+    background-image: url(${BackgroundTransparent});
+    background-color: #F0F0F0;
+`;
+
+export const Banner = styled.div`
+    background-color: #000;
+    padding: 2% 25%;
+    background-image: url(${MenuBackground});
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    height: 415px;
+    h1 {
+        font-family: "Road Rage";
+        font-size: 96.26px;
+        text-align: center;
+        line-height: 85%;
+    }
+    span {
+        font-size: 19.11px;
+        font-family: "Poppins";
+    }
+`;
+
+export const CategoryMenu = styled.div`
+    height: 50%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    padding: 30px 0;
+    background-color: #1f1f1f;
+    border-top: solid 2px #5c5c5c;
+`;
+
+export const CategoryButton = styled(Link)`
+    background-color: #8e8e8e80;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 400;
+
+    text-decoration: none;
+    text-decoration: underline 2px;
+    
+`;
+
+export const ProductsByCategoryContainer = styled.div`
+    display: grid;
+    justify-items: center;
+    grid-auto-flow: row;
+    align-content: start;
+    justify-content: center;
+    grid-template-columns: repeat(4, 1fr);
+    grid-column-gap: 20px;
+    grid-row-gap: 10px;
+    padding: 2% 5%;
+`;
