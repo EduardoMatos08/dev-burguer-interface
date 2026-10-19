@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const FakeContainer = styled.div`
     z-index: -1;
     position: absolute;
-    background-color: #ffffff;
+    background-color: ${props => props.theme.white};
     height: 70%;
     width: 100%;
     bottom: 0;
@@ -49,7 +49,7 @@ export const ProductImage = styled.img`
 `;
 
 export const ProductName = styled.span`
-    color: #FF8C05;
+    color: ${props => props.theme.orange};
     font-size: 0.95rem;
     font-weight: bold;
     text-align: center;
@@ -59,7 +59,7 @@ export const ProductName = styled.span`
 `;
 
 export const ProductPrice = styled.span`
-    color: #363636;
+    color: ${props => props.theme.black};
     font-size: 1.1rem;
     font-weight: bold;
     padding: 4px 10px;
@@ -69,7 +69,7 @@ export const ProductPrice = styled.span`
 export const CartButton = styled.button`
     width: 100%;
     min-height: 44px;
-    background-color: #9758A6;
+    background-color: ${props => props.theme.purple};
     border-radius: 8px;
     border: none;
     display: flex;
@@ -77,7 +77,7 @@ export const CartButton = styled.button`
     align-items: center;
     transition: all ease-in 0.1s;
     &:hover {
-        filter: brightness(0.8);
+        filter: brightness(0.9);
     }
 `;
 

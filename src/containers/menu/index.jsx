@@ -1,7 +1,7 @@
 // Importação das bibliotecas .js
 import { api } from "../../services/api.js";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useResolvedPath } from "react-router-dom";
 
 // Importação do conteúdo das páginas
 import { ContainerItems } from "../../components";
@@ -14,6 +14,7 @@ import {
 } from "./styles.js";
 
 export const Menu = () => {
+
 	// Chamada à API para Products
 	const [products, setProducts] = useState([]);
 	const [filteredProducts, setFilteredProducts] = useState([]);
@@ -80,6 +81,7 @@ export const Menu = () => {
 			<CategoryMenu>
 				{categories.map((category) => (
 					<CategoryButton
+						$isActive={search === `?category_id=${category.id}`}
 						onClick={() => {
 							navigate(
 								{

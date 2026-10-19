@@ -7,7 +7,7 @@ export const ContainerCarousel = styled.div`
     h2 {
         text-align: center;
         font-size: 2rem;
-        color: #7B2D8B;
+        color: ${props => props.theme.purple};
         font-weight: 700;
         text-transform: uppercase;
         margin-bottom: 8px;
@@ -18,7 +18,7 @@ export const ContainerCarousel = styled.div`
         display: block;
         width: 60px;
         height: 3px;
-        background: #7B2D8B;
+        background: ${props => props.theme.purple};
         margin: 8px auto 24px;
     }
 `;
@@ -56,7 +56,7 @@ export const ArrowButton = styled.button`
     background: none;
     border: none;
     cursor: pointer;
-    color: #7B2D8B;
+    color: ${props => props.theme.purple};
     flex-shrink: 0;
     width: 40px;
     height: 220px;
@@ -66,7 +66,7 @@ export const ArrowButton = styled.button`
     font-size: 10rem;
     font-weight: 100;
     line-height: 1;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease-in-out;
 
     &:disabled {
         opacity: 0.2;
@@ -80,6 +80,11 @@ export const ContainerItems = styled.div`
     overflow: hidden;
     cursor: pointer;
     height: 220px;
+    &:hover {
+        a {
+            text-decoration: underline;
+        }
+    }
 `;
 
 export const CategoryImage = styled.img`
@@ -90,6 +95,7 @@ export const CategoryImage = styled.img`
 `;
 
 export const CategoryName = styled(Link)`
+    text-decoration: none;
     position: absolute;
     bottom: 16px;
     left: 16px;

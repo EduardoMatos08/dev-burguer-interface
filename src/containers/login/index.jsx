@@ -63,7 +63,11 @@ export const Login = () => {
 				success: {
 					render() {
 						setTimeout(() => {
-							navigate("/");
+							if (userData?.admin) {
+								navigate("/admin/pedidos");
+							} else {
+								navigate("/")
+							}
 						}, 1500);
 						return "Login efetuado!";
 					},
@@ -109,7 +113,7 @@ export const Login = () => {
 						<Button type="submit">Entrar</Button>
 					</Form>
 					<p>
-						Não possui conta? <Link to="/register">Clique aqui!</Link>
+						Não possui conta? <Link to="/cadastro">Clique aqui!</Link>
 					</p>
 				</DivLogin>
 			</DivRightLogin>

@@ -9,15 +9,15 @@ export const Container = styled.div`
     height: max-content;
     background-size: contain;
     background-image: url(${BackgroundTransparent});
-    background-color: #F0F0F0;
+    background-color: ${props => props.theme.secondWhite};
 `;
 
 export const Banner = styled.div`
-    background-color: #000;
+    background-color: ${props => props.theme.mainBlack};
     padding: 2% 25%;
     background-image: url(${MenuBackground});
     background-size: cover;
-    color: #fff;
+    color: ${props => props.theme.white};
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -41,20 +41,18 @@ export const CategoryMenu = styled.div`
     flex-direction: row;
     justify-content: space-evenly;
     padding: 30px 0;
-    background-color: #1f1f1f;
-    border-top: solid 2px #5c5c5c;
+    background-color: ${props => props.theme.mainBlack};
+    border-top: solid 2px ${props => props.theme.secondGray};
 `;
 
 export const CategoryButton = styled(Link)`
     background-color: #8e8e8e80;
     padding: 10px 20px;
     border-radius: 30px;
-    color: #fff;
+    color: ${props => props.theme.white};
     font-size: 18px;
     font-weight: 400;
-
-    text-decoration: none;
-    text-decoration: underline 2px;
+    text-decoration: ${(props) => (props.$isActive ? "underline 2px" : "none")};
     
 `;
 

@@ -1,5 +1,7 @@
 import { useState, useEffect, useContext, createContext } from "react";
 
+// Contexto do carrinho: guarda o estado global dos produtos adicionados.
+// Ele é consumido por páginas de menu, checkout e resumo do pedido.
 const CartContext = createContext({});
 
 export const CartProvider = ({ children }) => {
@@ -7,7 +9,7 @@ export const CartProvider = ({ children }) => {
 
 	// - Funções do Carrinho - //
 
-	// Colocar produto
+	// Adicionar produto
 	function putProductInCart(product) {
 		const cartIndex = cartProducts.findIndex((prd) => prd.id === product.id);
 		let newProductsInCart = [];
@@ -69,9 +71,9 @@ export const CartProvider = ({ children }) => {
 	// Carregar carrinho
 	useEffect(() => {
 		const clientCartData = localStorage.getItem("cartInfo");
-		if (clientCartData) {
-			setCartProducts(JSON.parse(clientCartData));
-		}
+		clientCartData?.length > 0
+			? setCartProducts(JSON.parse(clientCartData))
+			: setCartProducts([]);
 	}, []);
 
 	return (

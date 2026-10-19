@@ -1,8 +1,9 @@
 import styled from "styled-components";
 
 export const HeaderBox = styled.header`
-    background-color: #1F1F1F;
+    background-color: ${(props) => props.theme.mainBlack};
     position: fixed;
+    top: 0;
     height: 9.5%;
     width: 100vw;
     padding: 0.5%;
@@ -13,7 +14,7 @@ export const HeaderBox = styled.header`
 `;
 
 export const FakeHeaderBox = styled.header`
-    background-color: #1F1F1F;
+    background-color: ${(props) => props.theme.mainBlack};
     height: 9.5vh;
     width: 100%;
     padding: 0.5%;
@@ -57,17 +58,17 @@ export const PageLink = styled.a`
     line-height: 81%;
     letter-spacing: 0%;
     text-align: center;
-    color: #fff;
-    color: ${(props) => (props.$isActive ? "#9758A6" : "#fff")};
-    text-decoration: ${(props) => (props.$isActive ? "underline #9758A6" : "none")};
+    color: ${(props) => props.theme.purple};
+    color: ${(props) => (props.$isActive ? (props) => props.theme.purple : (props) => props.theme.darkWhite)};
+    text-decoration: ${(props) => (props.$isActive ? `underline ${props.theme.purple}` : "none")};
     &:hover {
-        color: #9758A6;
+        color: ${(props) => props.theme.darkPurple};
     }
 `;
 
 export const Bar = styled.span`
     text-decoration: none;
-    color: #625E5E;
+    color: ${(props) => props.theme.darkGray};
     font-size: 35px;
     font-weight: 100;
 `;
@@ -94,17 +95,17 @@ export const UserDiv = styled.div`
 
 export const UserInfos = styled.div`
     p {
-        color: #fff;
+        color: ${(props) => props.theme.white};
         font-size: 20px;
         span {
-            color: #9758A6;
+            color: ${(props) => props.theme.purple};
             font-size: 20px;
         }
     }
     button {
         border: none;
         background: none;
-        color: red;
+        color: ${(props) => props.theme.red};
         font-size: 20px;
         font-weight: 600;
     }
@@ -120,13 +121,13 @@ export const CartNotificationDiv = styled.div`
         height: 50%;
     }
     span {
-        color: #fff;
-        background-color: #FF8C05;
+        color: ${(props) => props.theme.white};
+        background-color: ${(props) => props.theme.orange};
         font-weight: 500;
         font-size: 15px;
         min-height: 25px;
         border-radius: 100%;
-        border: #1F1F1F solid 3px;
+        border: ${(props) => props.theme.mainBlack} solid 3px;
         position: absolute;
         display: flex;
         align-items: center;
@@ -135,7 +136,7 @@ export const CartNotificationDiv = styled.div`
         aspect-ratio: 1 / 1;
     }
     p {
-        color: #fff;
+        color: ${(props) => props.theme.white};
         font-size: 20px;
     }
 `;

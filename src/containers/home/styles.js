@@ -6,7 +6,7 @@ export const Container = styled.div`
     width: 100%;
     background-image: url(${BackgroundTransparent});
     background-size: cover;
-    background-color: #F0F0F0;
+    background-color: ${props => props.theme.secondWhite};
 `;
 
 export const WelcomeDiv = styled.div`
@@ -21,7 +21,7 @@ export const WelcomeDiv = styled.div`
         font-family: Road Rage, 'Poppins';
         font-weight: 400;
         font-size: 100px;
-        color: #fff;
+        color: ${props => props.theme.white};
         position: absolute;
         margin: 20px 20px;
         z-index: 1;

@@ -9,7 +9,7 @@ export const Container = styled.div`
     width: 100%;
     background-image: url(${BackgroundTransparent});
     background-size: cover;
-    background-color: #F0F0F0;
+    background-color: ${props => props.theme.secondWhite};
 `;
 
 export const TopDiv = styled.div`
@@ -33,7 +33,7 @@ export const BottomDiv = styled.div`
     gap: 50px;
     height: 80vh;
     h1 {
-        color: #61A120;
+        color: ${props => props.theme.green};
         font-weight: 800;
         font-size: 32px;
         display: flex;
@@ -43,7 +43,7 @@ export const BottomDiv = styled.div`
     hr {
         width: 40%;
         height: 3px;
-        background-color: #9758A6;
+        background-color: ${props => props.theme.purple};
         border: none;
     }
 `;

@@ -11,12 +11,12 @@ export const Container = styled.div`
 export const ResumeContainer = styled.div`
     width: 100%;
     height: 80%;
-    background-color: #fff;
+    background-color: ${props => props.theme.white};
     border-radius: 25px;
     overflow: hidden;
     h2 {
-        background-color: #333232;
-        color: #fff;
+        background-color: ${props => props.theme.darkGray};
+        color: ${props => props.theme.white};
         border: none;
         height: 50px;
         text-align: center;
@@ -33,8 +33,8 @@ export const Resume = styled.div`
     height: stretch;
     padding: 15% 0 20% 0;
     h2 {
-        color: #000;
-        background-color: #fff;
+        color: ${props => props.theme.black};
+        background-color: ${props => props.theme.white};
         margin-bottom: 20px;
         display: flex;
         justify-content: space-between;
@@ -50,6 +50,6 @@ export const TopResume = styled.div`
         display: flex;
         justify-content: space-between;
         padding: 0 30px;
-        color: #828282;
+        color: ${props => props.theme.darkGray};
     }
 `;

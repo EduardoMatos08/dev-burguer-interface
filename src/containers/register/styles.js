@@ -8,7 +8,7 @@ export const Container = styled.div`
     position: absolute;
     width: 100%;
     height: 100%;
-    background-color: rgb(37, 37, 37);
+    background-color: ${(props) => props.theme.mainBlack}                                                                                               ;
     display: flex;
     flex-direction: row;
 `;
@@ -37,7 +37,7 @@ export const DivRightRegister = styled.div`
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #FFFFFF;
+    color: ${props => props.theme.white};
 
     // register link
     p {
@@ -48,8 +48,8 @@ export const DivRightRegister = styled.div`
             text-decoration: underline;
             text-align: end;
             width: 100%;
-            color: #FFFFFF;
-        font-weight: 700;
+            color: ${props => props.theme.white};
+            font-weight: 700;
         }
     }
 `;
@@ -71,7 +71,7 @@ export const Title = styled.h1`
 `;
 
 export const TitleSpan = styled.span`
-    color: #9758A6;
+    color: ${props => props.theme.purple};
     font-family: 'Road Rage', sans-serif;
     font-weight: 400;
 `;
@@ -99,7 +99,7 @@ export const InputContainer = styled.div`
     }
     // input style
     input {
-        color: #424242;
+        color: ${props => props.theme.secondBlack};
         width: 350px;
         height: 52px;
         border-radius: 5px;
@@ -110,14 +110,14 @@ export const InputContainer = styled.div`
         font-size: 18px;
         transition: all ease-in-out 0.2s;
         &:focus {
-            background-color: #cfcfcf;
+            background-color: ${props => props.theme.lightGray};
         }
     }
 
     p {
         height: 30px;
         width: auto;
-        color: rgb(251, 146, 255);
+        color: ${props => props.theme.purple};
         font-weight: 600;
         font-size: 18px;
     }
@@ -127,6 +127,6 @@ export const Link = styled(ReactLink)`
         text-decoration: underline;
         text-align: end;
         width: 100%;
-        color: #FFFFFF;
+        color: ${props => props.theme.white};
         font-weight: 700;
 `;

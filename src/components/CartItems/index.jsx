@@ -19,7 +19,7 @@ export const CartItems = () => {
 	return (
 		<Container>
 			<LeftActiveArea>
-				{products.length > 0 ? (
+				{products?.length > 0 ? (
 					<CartTable>
 						<TableHead>
 							<TableRow>

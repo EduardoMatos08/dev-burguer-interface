@@ -6,7 +6,7 @@ export const ContainerCarousel = styled.div`
     h2 {
         text-align: center;
         font-size: 2rem;
-        color: #61A120;
+        color: ${props => props.theme.green};
         text-transform: uppercase;
         margin-bottom: 8px;
         font-weight: 700;
@@ -17,7 +17,7 @@ export const ContainerCarousel = styled.div`
         display: block;
         width: 60px;
         height: 3px;
-        background: #61A120;
+        background: ${props => props.theme.green};
         margin: 8px auto 24px;
     }
 `;
@@ -56,7 +56,7 @@ export const ArrowButton = styled.button`
     background: none;
     border: none;
     cursor: pointer;
-    color: #7B2D8B;
+    color: ${props => props.theme.secondDarkPurple};
     flex-shrink: 0;
     width: 40px;
     height: 100%;

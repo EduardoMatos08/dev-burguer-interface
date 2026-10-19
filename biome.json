@@ -17,9 +17,11 @@
 		"rules": {
 			"recommended": true,
 			"a11y": {
+				"useValidAnchor": "off",
 				"useButtonType": "off",
 				"noLabelWithoutControl": "off",
-				"useValidLang": "off"
+				"useValidLang": "off",
+				"noSvgWithoutTitle": "off"
 			}
 		}
 	},

@@ -7,14 +7,14 @@ export const Container = styled.div`
     flex-direction: column;
     justify-content: space-between;
     border-radius: 25px;
-    background-color: #FFFFFF;
+    background-color: ${(props) => props.theme.white};
     a {
         text-align: right;
         padding: 20px;
-        box-shadow: #ffffff 0px -13px 10px 0px;
-        color: #5C2669;
+        box-shadow: ${(props) => props.theme.white}fff 0px -13px 10px 0px;
+        color: ${(props) => props.theme.darkPurple};
         &:active{
-            color: #5C2669;
+            color: ${(props) => props.theme.darkPurple};
         }
     }
 `;
@@ -40,8 +40,8 @@ export const CartTable = styled.table`
 `;
 
 export const TableHead = styled.thead`
-    background-color: #333232;
-    color: #fff;
+    background-color: ${(props) => props.theme.darkGray};
+    color: ${(props) => props.theme.white};
     border: none;
     height: 50px;
     th {
@@ -73,7 +73,7 @@ export const TableRow = styled.tr`
     img {
         max-height: 80%;
         border-radius: 10px;
-        background-color: #F3F3F3;
+        background-color: ${(props) => props.theme.secondWhite};
         padding: 6px;
         box-shadow: #00000030 0px 0px 5px 3px;
     }
@@ -101,8 +101,8 @@ export const ButtonQuantity = styled.button`
     width: 30px;
     height: 30px;
     border: none;
-    color: #FFF;
-    background-color: #9758A6;
+    color: ${(props) => props.theme.white};
+    background-color: ${(props) => props.theme.purple};
     border-radius: 5px;
     font-size: 16px;
     font-weight: 500;

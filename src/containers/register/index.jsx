@@ -74,12 +74,12 @@ export const Register = () => {
 				}, 1500);
 				return toast.success("Cadastro bem sucedido!");
 			} else if (status === 409) {
-				toast.error("E-mail já cadastrado! Faça o login para continuar");
+				toast.error("E-mail já cadastrado! Faça o login para continuar.");
 			} else {
 				throw new Error();
 			}
 		} catch (_error) {
-			toast.error("Houve um erro! Tente novamente mais tarde...");
+			toast.error("Houve um erro! Tente novamente...");
 		}
 	};
 
