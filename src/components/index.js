@@ -6,7 +6,7 @@ export * from "./CartResume";
 export * from "./CategoriesCarousel";
 export * from "./ContainerItems";
 export * from "./Footer";
-export * from "./Header";
+export * from "./Header/index.jsx";
 export * from "./InOfferProductsCarousel";
 export * from "./Stripe/CheckoutForm";
 export * from "./AdminNav";

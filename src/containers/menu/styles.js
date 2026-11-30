@@ -46,14 +46,13 @@ export const CategoryMenu = styled.div`
 `;
 
 export const CategoryButton = styled(Link)`
-    background-color: #8e8e8e80;
+    background-color: ${(props) => (props.$isActive ? props.theme.secondDarkPurple : props.theme.black)};
     padding: 10px 20px;
     border-radius: 30px;
-    color: ${props => props.theme.white};
+    color: ${(props) => props.theme.white};
     font-size: 18px;
     font-weight: 400;
     text-decoration: ${(props) => (props.$isActive ? "underline 2px" : "none")};
-    
 `;
 
 export const ProductsByCategoryContainer = styled.div`

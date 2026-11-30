@@ -5,15 +5,14 @@ import {
 	ProductPrice,
 	ProductInfo,
 	CartButton,
-	CartButtonImg,
 	FakeContainer,
 } from "./styles.js";
 
-import CartButtonSrc from "../../assets/cart-button-img.svg";
 import { formatPrice } from "../../utils/formatPrice.js";
 
 // Importação dos Hooks
 import { useCart } from "../../hooks/CartContext.jsx";
+import { BasketIcon } from "@phosphor-icons/react";
 
 export const ContainerItems = ({ product }) => {
 	const { putProductInCart } = useCart();
@@ -26,7 +25,7 @@ export const ContainerItems = ({ product }) => {
 				<ProductPrice>{formatPrice(product.price)}</ProductPrice>
 			</ProductInfo>
 			<CartButton onClick={() => putProductInCart(product)}>
-				<CartButtonImg src={CartButtonSrc} />
+				<BasketIcon size={32} />
 			</CartButton>
 		</ContainerItemsDiv>
 	);

@@ -8,6 +8,8 @@ export const Container = styled.div`
     justify-content: space-between;
     border-radius: 25px;
     background-color: ${(props) => props.theme.white};
+
+    box-shadow: #00000038 0px 0px 10px 5px;
     a {
         text-align: right;
         padding: 20px;
@@ -23,7 +25,7 @@ export const LeftActiveArea = styled.div`
     height: 100%;
     width: 100%;
     overflow: auto;
-    scroll-behavior: smooth;    
+    scroll-behavior: smooth;
     border-radius: 25px;
     h2 {
         height: 100%;

@@ -1,7 +1,7 @@
 // Importação das bibliotecas .js
 import { api } from "../../services/api.js";
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useResolvedPath } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 // Importação do conteúdo das páginas
 import { ContainerItems } from "../../components";
@@ -14,7 +14,6 @@ import {
 } from "./styles.js";
 
 export const Menu = () => {
-
 	// Chamada à API para Products
 	const [products, setProducts] = useState([]);
 	const [filteredProducts, setFilteredProducts] = useState([]);
@@ -31,8 +30,8 @@ export const Menu = () => {
 	// Chamada à API para Categories
 	const [categories, setCategories] = useState([]);
 
-	const { search } = useLocation();
-	const queryParams = new URLSearchParams(search);
+	const location = useLocation();
+	const queryParams = new URLSearchParams(location.search);
 	const [activeCategorie, setActiveCategorie] = useState(() => {
 		const categoryId = +queryParams.get("category_id");
 		if (categoryId) {
@@ -43,6 +42,13 @@ export const Menu = () => {
 	});
 
 	useEffect(() => {
+		const categoryId = Number(
+			new URLSearchParams(location.search).get("category_id"),
+		);
+		setActiveCategorie(categoryId || 0);
+	}, [location.search]);
+
+	useEffect(() => {
 		async function loadCategories() {
 			const { data } = await api.get("/categories");
 			const newCategories = [{ id: 0, name: "Todas" }, ...data];
@@ -50,9 +56,6 @@ export const Menu = () => {
 		}
 		loadCategories();
 	}, []);
-
-	// Navigate - Navegação entre páginas com React
-	const navigate = useNavigate();
 
 	// UseEffect para filtrar o produto de acordo com a alteração na categoria
 	useEffect(() => {
@@ -81,19 +84,10 @@ export const Menu = () => {
 			<CategoryMenu>
 				{categories.map((category) => (
 					<CategoryButton
-						$isActive={search === `?category_id=${category.id}`}
-						onClick={() => {
-							navigate(
-								{
-									pathname: "/menu",
-									search: `?category_id=${category.id}`,
-								},
-								{
-									replace: true,
-								},
-							);
-
-							setActiveCategorie(category.id);
+						$isActive={activeCategorie === category.id}
+						to={{
+							pathname: "/menu",
+							search: `?category_id=${category.id}`,
 						}}
 						key={category.id}
 					>

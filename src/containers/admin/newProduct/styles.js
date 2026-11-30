@@ -51,6 +51,12 @@ export const Input = styled.input`
     padding: 2%;
     font-size: 17px;
     font-weight: 400;
+    appearance: textfield;
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
 `;
 
 export const LabelUpload = styled.label`

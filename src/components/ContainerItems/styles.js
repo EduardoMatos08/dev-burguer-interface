@@ -69,7 +69,7 @@ export const ProductPrice = styled.span`
 export const CartButton = styled.button`
     width: 100%;
     min-height: 44px;
-    background-color: ${props => props.theme.purple};
+    background-color: ${(props) => props.theme.purple};
     border-radius: 8px;
     border: none;
     display: flex;
@@ -79,7 +79,7 @@ export const CartButton = styled.button`
     &:hover {
         filter: brightness(0.9);
     }
-`;
-
-export const CartButtonImg = styled.img`
+    svg {
+        fill: ${(props) => props.theme.white};
+    }
 `;

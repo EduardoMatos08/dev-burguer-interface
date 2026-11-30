@@ -81,16 +81,17 @@ export const RightNav = styled.div`
     justify-content: space-around;
 `;
 
-export const UserImg = styled.img`
-    height: 40%;
-`;
-
 export const UserDiv = styled.div`
     display: flex;
     flex-direction: row;
     gap: 20px;
     height: 100%;
     align-items: center;
+
+    svg {
+        fill: ${(props) => props.theme.white};
+        font-size: 32px;
+    }
 `;
 
 export const UserInfos = styled.div`
@@ -117,8 +118,9 @@ export const CartNotificationDiv = styled.div`
     flex-direction: row;
     align-items: center;
     gap: 15px;
-    img {
-        height: 50%;
+    svg {
+        font-size: 32px;
+        fill: ${(props) => props.theme.white};
     }
     span {
         color: ${(props) => props.theme.white};

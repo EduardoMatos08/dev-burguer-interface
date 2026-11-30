@@ -13,18 +13,16 @@ import {
 	PageLink,
 	Bar,
 	UserDiv,
-	UserImg,
 	UserInfos,
 	CartNotificationDiv,
 } from "./styles.js";
 
 import DevBurguerLogoSrc from "../../assets/devburguer-logo.svg";
-import UserLogoSrc from "../../assets/user-img.svg";
-import CartLogoSrc from "../../assets/cart-icon.svg";
 
 // Importação dos Hooks
 import { useUser } from "../../hooks/UserContext.jsx";
 import { useCart } from "../../hooks/CartContext.jsx";
+import { ShoppingCartIcon, UserIcon } from "@phosphor-icons/react";
 
 export const Header = () => {
 	const navigate = useNavigate();
@@ -54,7 +52,6 @@ export const Header = () => {
 	}, [cartProducts]);
 
 	return (
-		
 		<>
 			<HeaderBox>
 				<Nav>
@@ -70,13 +67,11 @@ export const Header = () => {
 							<PageLink href="/menu" $isActive={pathname === "/menu"}>
 								Cardápio
 							</PageLink>
-							<Bar>|</Bar>
-							<PageLink href="/contatos">Contatos</PageLink>
 						</PageLinks>
 					</LeftNav>
 					<RightNav>
 						<UserDiv>
-							<UserImg src={UserLogoSrc} alt="user" />
+							<UserIcon size={32} />
 							<UserInfos>
 								<p>
 									Olá, <span>{userInfo.name}</span>
@@ -85,7 +80,7 @@ export const Header = () => {
 							</UserInfos>
 						</UserDiv>
 						<CartNotificationDiv>
-							<img src={CartLogoSrc} alt="carrinho" />
+							<ShoppingCartIcon />
 							<span>{quantityOfAll}</span>
 							<PageLink href="/carrinho" $isActive={pathname === "/carrinho"}>
 								Carrinho

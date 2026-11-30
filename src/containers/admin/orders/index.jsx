@@ -146,7 +146,7 @@ export const Orders = () => {
 					</FilterButton>
 				</FilterButtons>
 			</ActivitySection>
-			<TableContainer component={Paper}>
+			<TableContainer style={{ maxHeight: "60vh" }} component={Paper}>
 				<Table aria-label="collapsible table">
 					<TableHead>
 						<TableRow>

@@ -11,6 +11,14 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 // Importação dos Hooks
 import { useUser } from "../../hooks/UserContext.jsx";
+import {
+	CaretRightIcon,
+	ListBulletsIcon,
+	NotepadIcon,
+	PackageIcon,
+	ShoppingCartIcon,
+	SignOutIcon,
+} from "@phosphor-icons/react";
 
 export const AdminNav = () => {
 	const { pathname } = useLocation();
@@ -34,11 +42,8 @@ export const AdminNav = () => {
 			<img src="../src/assets/devburguer-logo.svg" alt="devburguer-logo" />
 			<ButtonsDiv>
 				<TopLinks>
-					<Liks
-						href="/admin/pedidos"
-						$isActive={pathname === "/admin/pedidos"}
-					>
-						<img src="../src/assets/orders-logo.svg" alt="logo-pedido" />
+					<Liks href="/admin/pedidos" $isActive={pathname === "/admin/pedidos"}>
+						<NotepadIcon />
 						Pedidos
 					</Liks>
 
@@ -52,13 +57,9 @@ export const AdminNav = () => {
 						onClick={toggleProductsMenu}
 						aria-expanded={isProductsOpen}
 					>
-						<img src="../src/assets/box.svg" alt="caixa" />
+						<PackageIcon />
 						<span>Produtos</span>
-						<img
-							id="simple-arrow"
-							src="../src/assets/simple-arrow.svg"
-							alt="flecha"
-						/>
+						<CaretRightIcon id="simple-arrow" />
 					</ProductMenuButton>
 
 					{isProductsOpen && (
@@ -67,24 +68,21 @@ export const AdminNav = () => {
 								href="/admin/produtos"
 								$isActive={pathname === "/admin/produtos"}
 							>
-								<img src="../src/assets/list.svg" alt="lista" />
+								<ListBulletsIcon />
 								Listar Produtos
 							</Liks>
 							<Liks
 								href="/admin/novo-produto"
 								$isActive={pathname === "/admin/novo-produto"}
 							>
-								<img
-									src="../src/assets/cart-plus.svg"
-									alt="adicionar-produto"
-								/>
+								<ShoppingCartIcon />
 								Adicionar Produto
 							</Liks>
 						</SubLinks>
 					)}
 				</TopLinks>
 				<Signout onClick={logoutUser}>
-					<img src="../src/assets/exit.svg" alt="sair" />
+					<SignOutIcon />
 					Sair
 				</Signout>
 			</ButtonsDiv>

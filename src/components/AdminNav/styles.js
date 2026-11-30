@@ -48,8 +48,8 @@ export const Liks = styled.a`
     width: 100%;
     font-size: 20px;
     border-bottom: solid 3px ${(props) => props.theme.black};
-    img {
-        width: 25px;
+    svg {
+        font-size: 30px;
     }
     &:hover {
         background-color: ${(props) => props.theme.purple};
@@ -73,11 +73,10 @@ export const ProductMenuButton = styled.button`
     border-bottom: solid 3px ${(props) => props.theme.black};
     cursor: pointer;
     text-align: left;
-    img {
-        width: 25px;
+    svg {
+        font-size: 30px;
     }
     #simple-arrow {
-        width: 10px;
         margin-left: auto;
         transform: ${(props) => (props.$isOpen ? "rotate(180deg)" : "rotate(0deg)")};
         transition: transform 0.2s ease;
@@ -100,8 +99,8 @@ export const Signout = styled.a`
     height: 80px;
     width: 100%;
     font-size: 20px;
-    img {
-        width: 25px;
+    svg {
+        font-size: 30px;
     }
     &:hover {
         background-color: ${(props) => props.theme.red};

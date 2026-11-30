@@ -22,6 +22,9 @@
 				"noLabelWithoutControl": "off",
 				"useValidLang": "off",
 				"noSvgWithoutTitle": "off"
+			},
+			"correctness": {
+				"useExhaustiveDependencies": "off"
 			}
 		}
 	},

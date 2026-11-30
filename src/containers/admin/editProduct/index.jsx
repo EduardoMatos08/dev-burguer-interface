@@ -27,9 +27,27 @@ const schema = yup.object({
 	name: yup.string().required("É obrigatório definir o nome do produto!"),
 	price: yup
 		.number()
+		.transform((value, originalValue) => {
+			if (typeof originalValue !== "string") {
+				return value;
+			}
+
+			const normalizedValue = originalValue.trim().replace(",", ".");
+			return normalizedValue === "" ? undefined : Number(normalizedValue);
+		})
 		.positive("O preço precisa ser positivo!")
 		.required("É obrigatório definir um preço!")
-		.typeError("É obrigatório definir um preço!"),
+		.typeError("Informe um preço válido!")
+		.test(
+			"decimal-places",
+			"O preço deve ter no máximo duas casas decimais!",
+			(_value, context) => {
+				const originalValue = String(context.originalValue ?? "").trim();
+				return (
+					originalValue === "" || /^\d+(?:[.,]\d{1,2})?$/.test(originalValue)
+				);
+			},
+		),
 	category: yup.object().required("É obrigatório definir uma categoria!"),
 	in_offer: yup
 		.boolean()
@@ -118,9 +136,10 @@ export const EditProduct = () => {
 						<Label>Preço</Label>
 						<Input
 							{...register("price")}
-							type="number"
+							type="text"
+							inputMode="decimal"
+							placeholder="0,00"
 							defaultValue={productData.price / 100}
-							onChange={(e) => setValor(e.target.value)}
 						/>
 						<ErrorMessage>{errors?.price?.message}</ErrorMessage>
 					</InputsSection>
